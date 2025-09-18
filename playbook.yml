@@ -1,0 +1,13 @@
+- name: Configuração inicia
+  hosts: all
+  become: true
+  tasks: 
+    - name: Atualizar pacotes
+      apt: 
+        update_cache: yes
+        upgrade: dist
+
+    - name: Instalar pacotes básicos
+      apt: 
+        name: tree
+        state: present 
